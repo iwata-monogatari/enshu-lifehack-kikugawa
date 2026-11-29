@@ -23,6 +23,7 @@ import argparse
 import json
 import re
 from pathlib import Path
+from guide_photos import with_guide_photo
 
 ROOT = Path(__file__).resolve().parent.parent
 LEDGER = ROOT / "data" / "topics_master.json"
@@ -356,7 +357,7 @@ def main():
                     raise ValueError(f"検索メタデータを一意に特定できません: {out_path}")
                 html = re.sub(pattern, lambda _: updated.group(), html, count=1)
 
-        out_path.write_text(html, encoding="utf-8", newline="\n")
+        out_path.write_text(with_guide_photo(item["href"], html), encoding="utf-8", newline="\n")
         if verified:
             n_published += 1
         else:

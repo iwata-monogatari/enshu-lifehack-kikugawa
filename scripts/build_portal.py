@@ -5,6 +5,7 @@ Editorial data: data/portal_content.json. Existing article bodies and shared
 footer/consultation sections are preserved. Run after generate_pages.py.
 """
 import hashlib, html, json, pathlib, re
+from guide_photos import with_guide_photo
 ROOT=pathlib.Path(__file__).resolve().parent.parent
 SITE='https://kikugawa.enshu-lifehack.com'
 DATA=json.loads((ROOT/'data/portal_content.json').read_text(encoding='utf-8'))
@@ -87,7 +88,7 @@ def write(href,title,lead,body,category='暮らしのガイド',synonyms=None,pa
 <section class="portal-hero"><p class="eyebrow">KIKUGAWA LIFE GUIDE</p><h1>{e(title)}</h1><p class="lead">{e(lead)}</p></section>
 {body}<div class="portal-bottom-nav">{links([{'href':'/','title':'ホームへ'},{'href':'/guide/','title':'暮らしのガイド一覧'},{'href':'/updates/','title':'更新・確認記録'}])}</div></div></main>
 <!-- PART:footer:START -->{footer}<!-- PART:footer:END --></body></html>'''
- path=ROOT/href.strip('/')/'index.html';path.parent.mkdir(parents=True,exist_ok=True);path.write_text(document,encoding='utf-8',newline='\n')
+ path=ROOT/href.strip('/')/'index.html';path.parent.mkdir(parents=True,exist_ok=True);path.write_text(with_guide_photo(href, document),encoding='utf-8',newline='\n')
  pages.append({'href':href,'title':title,'lead':lead,'category':category,'icon':'🍵','synonyms':synonyms or [],'date':page_date})
 
 # Purpose-oriented authored guides.
