@@ -31,14 +31,19 @@ function buildCategoryHtml(cat) {
 
 function main() {
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/categories.json'), 'utf8'));
+  const links = data.categories.flatMap(c => [c.url,...c.items.map(item=>item.url)]).map(toRelative);
+  const topics = JSON.parse(fs.readFileSync(path.join(ROOT,'data/topics_master.json'),'utf8'));
+  if (links.length !== new Set(links).size || links.length !== topics.length || topics.some(t=>!links.includes(t.href))) {
+    throw new Error('カテゴリの重複または掲載漏れを確認してください');
+  }
   const accordionHtml = data.categories.map(buildCategoryHtml).join('');
   const wrapped = `<div class="category-accordion">${accordionHtml}</div>`;
 
   const indexPath = path.join(ROOT, 'index.html');
   const html = fs.readFileSync(indexPath, 'utf8');
-  const re = /(<section id="category-links"><h2>[^<]*<\/h2><p class="lead">[^<]*<\/p>)<div class="cat-grid">[\s\S]*?<\/div>(<\/section>)/;
+  const re = /(<section id="category-links"><h2>[^<]*<\/h2><p class="lead">[^<]*<\/p>)<div class="(?:cat-grid|category-accordion)">[\s\S]*?<\/div>(<\/section>)/;
   if (!re.test(html)) {
-    throw new Error('category-links セクションのcat-gridが見つかりません');
+    throw new Error('category-links セクションのカテゴリ一覧が見つかりません');
   }
   const newHtml = html.replace(re, `$1${wrapped}$2`);
   fs.writeFileSync(indexPath, newHtml);

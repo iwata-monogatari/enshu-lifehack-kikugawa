@@ -19,7 +19,14 @@ def main():
     recent = {item['href']: item['review_date'] for item in editorial['articles'] if item.get('review_date')}
     if editorial.get('home_search'):
         recent['/'] = editorial['home_search']['date']
-    urls = ['/', '/terms/'] + sorted({t['href'] for t in published} | {t['href'] for t in portal})
+    calendar = ROOT / 'kurashi-calendar/index.html'
+    if calendar.is_file():
+        import re
+        match = re.search(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"', calendar.read_text(encoding='utf-8'))
+        if match:
+            recent['/kurashi-calendar/'] = match.group(1)
+    recent['/updates/'] = editorial['current_information']['date']
+    urls = ['/', '/terms/'] + sorted({t['href'] for t in published} | {t['href'] for t in portal} | ({'/kurashi-calendar/'} if calendar.is_file() else set()))
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:

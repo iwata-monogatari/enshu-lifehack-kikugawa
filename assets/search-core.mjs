@@ -1,4 +1,4 @@
-// 磐田ライフハック 検索スコアリング（構造化キーワード方式）
+// 菊川ライフハック 検索スコアリング（構造化キーワード方式）
 // title/synonyms/category/lead のみを対象にし、本文全文は評価しない。
 // ブラウザ（search-app.js）と Node（scripts/test-search.mjs）の双方から同一ロジックを import する。
 
@@ -7,7 +7,13 @@ const SHORT_QUERY_MAX = 4;
 
 export function normalizeQuery(text) {
   return (text || '')
+    .normalize('NFKC')
     .toLowerCase()
+    .replace(/ゴミ|塵芥/g, 'ごみ')
+    .replace(/空家/g, '空き家')
+    .replace(/引越し?/g, '引っ越し')
+    .replace(/子供/g, '子ども')
+    .replace(/罹災/g, 'り災')
     .replace(/\s+/g, '')
     .replace(/[・、，,／/]/g, '');
 }
@@ -39,7 +45,8 @@ function fieldMatchScore(fieldText, compactQuery, weight, allowNgram) {
  * @param {string} rawQuery
  */
 export function scoreItem(item, rawQuery) {
-  const compact = normalizeQuery(rawQuery);
+  const query = normalizeQuery((rawQuery || "").slice(0,80));
+  const compact = query.replace(/^菊川市(?:の)?(?=.)/,'');
   if (!compact) return 0;
   const isShort = compact.length <= SHORT_QUERY_MAX;
 
@@ -52,7 +59,12 @@ export function scoreItem(item, rawQuery) {
   // 短語入力時は synonyms/title の完全一致・前方一致を最優先し、lead 由来の弱いN-gram一致は使わない
   const leadScore = fieldMatchScore(item.lead, compact, WEIGHTS.lead, !isShort);
 
-  return synonymScore + titleScore + categoryScore + leadScore;
+  const terms = rawQuery.slice(0,80).split(/\s+/).map(normalizeQuery).filter(t => t && t !== '菊川市');
+  const fields = [item.title,...(item.synonyms || []),item.category,item.lead].map(normalizeQuery);
+  const all = terms.length > 1 && terms.every(t => fields.some(f => f.includes(t)));
+  // Lead users looking for a collection day straight to the district picker.
+  const calendar = item.href === '/kurashi-calendar/' && /^(?:ごみ|ごみの日|ごみ収集日|ごみ出し|ごみカレンダー|収集日|ごみ収集カレンダー)$/.test(compact);
+  return synonymScore + titleScore + categoryScore + leadScore + (all ? 7 : 0) + (calendar ? 10 : 0);
 }
 
 /**

@@ -53,7 +53,7 @@ body:not(.hub) .type-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1
 body:not(.hub) .type-tabs a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--green-d);font-weight:800;font-size:13.5px;text-align:center;padding:9px 10px}
 body:not(.hub) .type-tabs a:hover,body:not(.hub) .type-tabs a.is-active{text-decoration:none;background:#eef6f2;border-color:var(--green)}
 body:not(.hub) .type-panels{margin-top:8px}
-body:not(.hub) .type-panel{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+body:not(.hub) .type-panel{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
 body:not(.hub) .type-panel.is-active{display:block}
 body:not(.hub) .type-panel .label{display:inline-block;font-size:12px;font-weight:800;background:#e7f1ec;color:var(--green-d);border-radius:7px;padding:2px 8px;margin-bottom:8px}
 body:not(.hub) .type-panel ul{margin:8px 0 0;padding-left:18px}
@@ -375,3 +375,58 @@ body:has(.local-finder) main .kikugawa-home-hero {background:#244d3e;color:#fff}
 body:has(.local-finder) main .kikugawa-home-hero h1, body:has(.local-finder) main .kikugawa-home-hero .portal-stats span {color:#fff}
 body:has(.local-finder) main .kikugawa-home-hero figure figcaption {color:#fff;background:#244d3e}
 body:has(.local-finder) main .kikugawa-home-hero figure figcaption a {color:#fff;text-decoration:underline}
+
+/* Consistent header and high-contrast keyboard focus on guide and calendar pages. */
+body.home .guide-tools{display:none}
+body:not(.hub){--green:#176148;--green-d:#174735;--line:#d2e1d9;--bg:#fafbf7}
+body:not(.hub) header.site{background:#fff;color:#183f32}
+body:not(.hub) header.site .wrap{padding-block:9px;overflow:visible;min-height:62px}
+body:not(.hub) header.site .logo{color:#104433;display:flex;align-items:center;gap:7px;font-size:20px;text-decoration:none}
+body:not(.hub) header.site .logo:before{content:"";width:32px;height:32px;flex:none;background:url(/assets/kikugawa-mark.svg) center/contain no-repeat}
+body:not(.hub) .guide-tools{margin-left:auto;display:flex;gap:12px}
+body:not(.hub) .guide-tools a{display:inline-flex;min-height:44px;align-items:center;font-weight:bold;color:#17533e;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+body:not(.hub) header.site .tag{font-size:13px;opacity:1;color:#415b4e}
+body:not(.hub) .disclaimer{background:#edf4ee;color:#325349;border:0}
+body:not(.hub) .disclaimer .wrap{padding-block:6px}
+body:not(.hub) .hero-visual{background:linear-gradient(115deg,#154637,#28664b);min-height:116px;align-items:center}
+body:not(.hub) .hero-visual h1{line-height:1.5}
+body:not(.hub) .house-consult{border:1px solid #c3d7c3;background:#f5f9ef;border-radius:14px;padding:20px;margin:26px 0}
+body:not(.hub) .house-consult p{line-height:1.75}
+body:not(.hub) .house-consult .portal-links+p{margin-top:12px}
+body:not(.hub) .house-consult .portal-links{margin-top:12px}
+body:not(.hub) .house-consult .portal-links a:first-child{background:#185443;color:white}
+body:not(.hub) .notice-archive summary{padding-block:15px;min-height:48px;font-weight:700;color:#174735}
+body:not(.hub) .current-information [hidden]{display:none}
+body:not(.hub) .current-information ul{padding-left:0}
+body:not(.hub) .current-information li h3{font-size:17px}
+body:not(.hub) .portal-nav{max-width:920px;gap:0 19px;padding-block:3px}
+body:not(.hub) .portal-nav a{display:flex;align-items:center;min-height:44px}
+body:not(.hub) :is(a,summary,button,select,input):focus-visible{outline:3px solid #22619c;outline-offset:3px}
+body:not(.hub) :is(h2,h3,.breadcrumb,.official-link,.portal-links a){overflow-wrap:anywhere}
+@media(max-width:760px){
+ body:not(.hub) header.site .tag{display:none}
+ body:not(.hub) header.site .wrap{gap:6px;padding:6px 14px;min-height:56px}
+ body:not(.hub) .portal-nav{gap:0 14px;padding:0 14px}
+ body:not(.hub) .portal-nav a{font-size:13px}
+ body:not(.hub) .house-consult{padding:16px}
+ body:not(.hub) .house-consult .portal-links{display:grid;grid-template-columns:minmax(0,1fr)}
+ body:not(.hub) header.site .logo{font-size:18px}
+}
+@media(max-width:370px){
+ body:not(.hub) .guide-tools{gap:8px}
+ body:not(.hub) .guide-tools a{font-size:12px}
+ body:not(.hub) header.site .logo{font-size:16px;gap:5px}
+ body:not(.hub) header.site .logo:before{width:24px;height:24px}
+}
+
+/* Situation picker */
+body:not(.hub) .type-panel{scroll-margin-top:14px;margin:10px 0}
+body:not(.hub) .type-panels.is-ready .type-panel:not(.is-active){display:none}
+body:not(.hub) .type-panel:is(.is-active,:target){display:block;border-color:#81aa93}
+body:not(.hub) .type-panel:focus-visible{outline:3px solid #235e99;outline-offset:2px}
+body:not(.hub) .type-tabs a.is-active{background:#185443;color:#fff;border-color:#185443}
+body:not(.hub) .type-panel .label{font-size:14px}
+body:not(.hub) .type-panel li{font-size:15px;line-height:1.8}
+body:not(.hub) .feedback-box:not(.is-ready){display:none}
+body:not(.hub) .feedback-box .fb-thanks:focus-visible{outline:3px solid #235e99;outline-offset:2px}
+@media print{body:not(.hub) .type-panels.is-ready .type-panel:not(.is-active){display:block}body:not(.hub) .feedback-box{display:none}}

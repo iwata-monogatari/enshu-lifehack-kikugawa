@@ -32,7 +32,7 @@ function extractLead(href) {
     return null; // life/未公開（draft・_staging行き）のため検索対象外
   }
   const html = fs.readFileSync(filePath, 'utf8');
-  const m = html.match(/<p class="lead">([\s\S]*?)<\/p>/);
+  const m = html.match(/<p class="(?:lead|kc-lead)">([\s\S]*?)<\/p>/);
   if (!m) {
     console.warn(`[warn] leadが見つかりません（空扱い）: ${href}`);
     return '';
@@ -44,6 +44,41 @@ function main() {
   const topicsMaster = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/topics_master.json'), 'utf8'));
   const portalPath = path.join(ROOT, 'data/portal_pages.json');
   if (fs.existsSync(portalPath)) topicsMaster.push(...JSON.parse(fs.readFileSync(portalPath, 'utf8')));
+  topicsMaster.push({
+    "href": "/kurashi-calendar/",
+    "title": "菊川市のごみ収集カレンダー・休日診療・手続きの締切",
+    "icon": "🗓️",
+    "category": "暮らしカレンダー",
+    "synonyms": [
+      "ごみ",
+      "ごみの日",
+      "収集日",
+      "ごみカレンダー",
+      "暮らしカレンダー",
+      "ごみ収集日",
+      "地区別",
+      "ごみ収集カレンダー",
+      "自治会別",
+      "年末年始 ごみ",
+      "ごみ 持ち込み",
+      "休日当番医",
+      "ごみの日 いつ",
+      "ごみ出し",
+      "明日のごみ",
+      "ごみ収集",
+      "締切カレンダー"
+    ]
+  });
+  const labels = new Map(JSON.parse(fs.readFileSync(path.join(ROOT,'data/categories.json'),'utf8'))
+    .categories.flatMap(c=>c.items.map(item=>[new URL(item.url).pathname,item.label])));
+  const extra = {
+    '/life/emergency/emergency-medical/':['#7119','#8000','7119','8000','こども救急'],
+    '/life/housing/sell-house/':['実家 売却','家を売りたい','空き家 売却'],
+    '/for/family/':['実家じまい','親の家','実家の相談'],
+    '/life/start-living/garbage-sorting-calendar/':['ごみ','ごみカレンダー'],
+    '/life/start-living/how-to-garbage/':['ごみ','ごみの分別'],
+    '/life/start-living/bulky-garbage-dropoff/':['粗大ごみ','大型ごみ','環境資源ギャラリー']
+  };
   const searchIndex = topicsMaster
     .map((topic) => {
       const lead = extractLead(topic.href);
@@ -53,7 +88,7 @@ function main() {
         icon: topic.icon,
         title: topic.title,
         category: topic.category,
-        synonyms: topic.synonyms || [],
+        synonyms: [...new Set([...(topic.synonyms || []),labels.get(topic.href),...(extra[topic.href] || [])].filter(Boolean))],
         lead,
       };
     })

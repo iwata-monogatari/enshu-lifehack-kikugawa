@@ -1,0 +1,33 @@
+<section class="home-finder" aria-labelledby="home-heading">
+  <div class="tea-cover">
+    <figure>
+  <img src="/assets/kikugawa-tea-fields-1280.webp" srcset="/assets/kikugawa-tea-fields-480.webp 480w, /assets/kikugawa-tea-fields-1280.webp 1280w" sizes="(max-width: 1100px) 100vw, 1060px" width="1280" height="720" alt="菊川の丘に広がる茶畑。緑の茶の畝が斜面に沿って並ぶ" fetchpriority="high">
+  <figcaption><a href="#tea-credit" data-tea-photo>写真の出典</a></figcaption>
+ </figure>
+    <div class="tea-copy">
+      <p class="tea-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>静岡県 菊川市</p>
+      <h1 id="home-heading">菊川の暮らし案内</h1>
+      <p class="tea-lead">手続き、子育て、介護、住まい。<wbr>必要な窓口と手順を探せます。</p>
+      <form class="search-row" role="search" action="/" method="get">
+        <label for="site-search-input" class="vh">菊川のガイドを検索</label>
+        <input id="site-search-input" name="q" type="search" placeholder="例　ごみの日、住民票、相続" enterkeyhint="search" maxlength="80" autocomplete="off" aria-controls="search-results">
+        <button type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></svg>検索</button>
+      </form>
+      <nav class="tea-meta" aria-label="分野や質問から探す"><a href="/guide/">暮らしのガイド 155件</a><a href="/questions/">よくある質問 {{count}}件</a></nav>
+    </div>
+  </div>
+  <div class="search-results" id="search-results" aria-live="polite" aria-atomic="true"></div>
+  <noscript><p>検索にはJavaScriptが必要です。<a href="#category-links">13分野の一覧から探す</a></p></noscript>
+  <nav class="home-shortcuts" aria-label="よく使う暮らしの案内">
+    <a href="/kurashi-calendar/#kc-gomi"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>ごみの収集日</a>
+    <a href="/kurashi-calendar/#kc-med"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8a2 2 0 012-2h14a2 2 0 012 2v11H3zM8 6V3h8v3M9 12.5h6m-3-3v6"/></svg>夜間・休日診療</a>
+    <a href="/life/start-living/certificates/"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M5 16c0-4 6-4 6 0M14 10h5m-5 4h4"/></svg>住民票・証明書</a>
+    <a href="/life/emergency/evacuation-hazard-map/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg>避難所・防災</a>
+    <a href="/life/parents-care/community-support-center/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20C-8 7 7 0 12 8c5-8 20-1 0 12zM6 12h4l1-2 2 5 1-3h4"/></svg>親の介護</a>
+    <a href="/for/family/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11l10-8 10 8M5 9v11h14V9M10 20v-7h4v7"/></svg>実家・空き家</a>
+  </nav>
+  <!-- KC-BANNER:START --><a class="calendar-link" href="/kurashi-calendar/">
+    <span aria-hidden="true">🗓️</span><span><b>ごみ・暮らしカレンダー</b><small>自治会別の収集日、休日診療、手続きの締切</small></span><span aria-hidden="true">→</span>
+  </a><!-- KC-BANNER:END -->
+  <nav class="home-jumps" aria-label="このページの案内"><a href="#urgent">急ぎの相談先</a><a href="#current-information">お知らせ</a><a href="#category-links">13分野の一覧</a><a href="#local-photo-title">写真で探す</a></nav>
+</section>

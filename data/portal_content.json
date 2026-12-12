@@ -480,7 +480,7 @@
         {
           "title": "子どもの転園・入園と転校は、別の手続き",
           "paragraphs": [
-            "2027年度の保育部入園は第2期受付中で、2027年1月8日が締切です。転入予定が確約できる場合の申込みは、住居契約など転入予定を確認できる書類も含め、こども政策課へ相談します。令和8年度の途中入園と、令和9年度の4月入園では受付期間が違います。",
+            "2027年4〜6月の保育部入園の第2期申込みは、2027年1月8日が締切です。転入予定が確約できる場合の申込みは、住居契約など転入予定を確認できる書類も含め、こども政策課へ相談します。令和8年度の途中入園と、令和9年度の4月入園では受付期間が違います。",
             "小学校区は住所によって決まるため、希望する学校名だけで住まいを決めず、学区の境界と転校手続きを学校教育課へ確認します。放課後児童クラブは学校への転入と自動連動しません。2027年4月利用の一斉受付は終了しており、期間後の申込みはこども政策課に相談してください。"
           ],
           "links": [
@@ -1617,17 +1617,16 @@
     }
   ],
   "current_information": {
-    "date": "2026-11-24",
+    "date": "2026-12-12",
     "home": [
-      "christmas-ogasa",
-      "memorial-tree",
-      "top-news",
-      "station-pickup",
       "onpaku",
+      "startup",
+      "christmas-ogasa",
+      "nursery",
       "library-year-end",
       "bus-year-end",
       "garbage-year-end",
-      "startup"
+      "station-pickup"
     ],
     "notices": [
       {
@@ -1637,7 +1636,8 @@
         "summary": "駅南駅前広場の一般車乗降場は復旧が延期されました。車で迎えに行く前に、市の工事案内と現地の誘導表示を確認してください。",
         "url": "https://www.city.kikugawa.shizuoka.jp/toshikeikaku/ekikita/jiyuutuuroseibi.html",
         "official": "工事案内と最新のチラシ（市公式）",
-        "href": "/life/start-living/public-transit/"
+        "href": "/life/start-living/public-transit/",
+        "until": "2027-03-01T00:00:00+09:00"
       },
       {
         "id": "library-year-end",
@@ -1646,7 +1646,8 @@
         "summary": "両館の年末年始の休館期間です。通常の月曜休館もあるため、貸出・返却の予定は各館のカレンダーとあわせて確認してください。",
         "url": "https://tosyo.city.kikugawa.shizuoka.jp/use/notice.html",
         "official": "開館日・休館日（図書館公式）",
-        "href": "/life/play-out/visit-library/"
+        "href": "/life/play-out/visit-library/",
+        "until": "2027-01-04T00:00:00+09:00"
       },
       {
         "id": "bus-year-end",
@@ -1655,7 +1656,8 @@
         "summary": "定時定路線も予約型のコミタクくんも、この期間は運休です。土日・祝日も運休のため、前後の運行日と時刻表を確認してください。",
         "url": "https://www.city.kikugawa.shizuoka.jp/chiikishien/communitybus.html",
         "official": "運行案内・時刻表（市公式）",
-        "href": "/life/start-living/public-transit/"
+        "href": "/life/start-living/public-transit/",
+        "until": "2027-01-04T00:00:00+09:00"
       },
       {
         "id": "garbage-year-end",
@@ -1664,7 +1666,8 @@
         "summary": "自治会の該当区分を探し、ごみの種類ごとに年内最終日と年明け最初の収集日を確認してください。",
         "url": "https://www.city.kikugawa.shizuoka.jp/kankyousuishin/calendar/r8calender.html",
         "official": "自治会別ごみ収集カレンダー（市公式）",
-        "href": "/life/start-living/garbage-sorting-calendar/"
+        "href": "/kurashi-calendar/#kc-gomi",
+        "until": "2027-02-01T00:00:00+09:00"
       },
       {
         "id": "memorial-tree",
@@ -1672,7 +1675,10 @@
         "schedule": "2026年11月24日〜27日",
         "summary": "申込済みの方への配布です。受け取りは菊川市役所本庁3階の農林課です。市からの通知もご確認ください。",
         "url": "https://www.city.kikugawa.shizuoka.jp/nourin/kinenju.html",
-        "official": "配布場所と問い合わせ（市公式）"
+        "official": "配布場所と問い合わせ（市公式）",
+        "until": "2026-11-28T00:00:00+09:00",
+        "archived": true,
+        "checked_on": "2026-11-24"
       },
       {
         "id": "top-news",
@@ -1680,7 +1686,10 @@
         "schedule": "2026年12月4日まで",
         "summary": "今年の市内のできごとから、印象に残ったニュースを選びます。候補一覧と投票フォームは市の案内にあります。",
         "url": "https://www.city.kikugawa.shizuoka.jp/eigyou/r810dainews.html",
-        "official": "候補一覧と投票フォーム（市公式）"
+        "official": "候補一覧と投票フォーム（市公式）",
+        "until": "2026-12-05T00:00:00+09:00",
+        "archived": true,
+        "checked_on": "2026-11-24"
       },
       {
         "id": "onpaku",
@@ -1689,7 +1698,8 @@
         "summary": "音楽・食・アートなど市内各地の体験企画です。開催日・空き状況・予約の要否はプログラムごとに確認してください。",
         "url": "https://kikugawaonpaku.jp/",
         "official": "プログラム一覧（主催者公式）",
-        "href": "/for/visit/#section-6"
+        "href": "/for/visit/#section-6",
+        "until": "2026-12-14T00:00:00+09:00"
       },
       {
         "id": "startup",
@@ -1698,16 +1708,28 @@
         "summary": "市内での創業を考えている方は、応募条件と資金計画書などの提出書類を事前に確認できます。",
         "url": "https://www.city.kikugawa.shizuoka.jp/sangyou/sougyousien/sougyouhojyokin.html",
         "official": "募集要領と申請書類（市公式）",
-        "href": "/life/work-life/start-business/"
+        "href": "/life/work-life/start-business/",
+        "until": "2026-12-15T17:00:00+09:00"
       },
       {
         "id": "christmas-ogasa",
-        "title": "小笠児童館のクリスマス行事",
-        "schedule": "2026年12月3日・5日・12日・16日",
-        "summary": "クリスマス会・コンサートは要申込み。16日の折り紙は事前申込み不要です。会場と対象を確認してからお出かけください。",
+        "title": "小笠児童館でクリスマスリースの折り紙",
+        "schedule": "12月16日（水）15:30〜16:00・当日受付",
+        "summary": "12月の「おりがみタイム」です。どなたでも参加できます。",
         "url": "https://kiku-syakyou.or.jp/kks_cms/wp-content/uploads/ogasajidou8.12.pdf",
         "official": "日程・対象・申込み（運営者公式PDF）",
-        "href": "/for/year-end/#christmas"
+        "href": "/for/year-end/#christmas",
+        "until": "2026-12-16T16:00:00+09:00"
+      },
+      {
+        "id": "nursery",
+        "title": "保育園・こども園などの入園申込み",
+        "schedule": "2027年4〜6月入園の第2期は1月8日まで",
+        "summary": "保育園、認定こども園の保育部、小規模保育が対象です。必要書類と受付場所を市の案内で確認してください。",
+        "url": "https://www.city.kikugawa.shizuoka.jp/kodomoseisaku/reiwa9nenndo.html",
+        "official": "第2期選考・必要書類（市公式）",
+        "href": "/life/family-grow/nursery-school/",
+        "until": "2027-01-08T16:30:00+09:00"
       }
     ],
     "guide_notes": {
@@ -1739,6 +1761,10 @@
         ],
         "links": [
           {
+            "href": "/kurashi-calendar/#kc-gomi",
+            "title": "自治会名から収集カレンダーを探す"
+          },
+          {
             "href": "/for/year-end/",
             "title": "年末年始の暮らしの確認先をまとめて見る"
           }
@@ -1763,10 +1789,10 @@
     }
   },
   "home_search": {
-    "description": "菊川市の手続き、子育て、介護、防災と暮らしの相談先を探せます。菊川駅の送迎・バス乗り場、地域の散策、年末年始の確認先も公式案内付きで掲載。",
+    "description": "菊川市のごみ収集日を自治会名から検索。夜間・休日診療、住民票、子育て、親の介護、実家・空き家の相談先まで、155のガイドと837の質問から手続きと公式窓口を探せます。",
     "image": "/assets/kikugawa-tea-fields-1280.webp",
     "image_alt": "菊川の丘に広がる茶畑",
-    "date": "2026-11-24"
+    "date": "2026-12-12"
   },
   "photo_guides": {
     "/life/education/study-facilities/": {

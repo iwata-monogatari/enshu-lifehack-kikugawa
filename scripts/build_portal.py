@@ -21,7 +21,7 @@ e=lambda s:html.escape(str(s),quote=True)
 pages=[]
 NAV='<nav class="portal-nav" aria-label="サイト内の案内">'+''.join(f'<a href="{u}">{t}</a>' for u,t in [('/','ホーム'),('/guide/','暮らしのガイド'),('/questions/','質問から探す'),('/checklists/','手続きチェック'),('/places/','菊川を訪ねる'),('/support/','支援・補助'),('/updates/','更新情報')])+'</nav>'
 CSS='<link rel="stylesheet" href="/assets/portal.css?v=20261121b">'
-JS='<script src="/assets/portal.js?v=20261121" defer></script>'
+JS='<script src="/assets/portal.js?v=20261212" defer></script>'
 CURRENT_CSS='<link rel="stylesheet" href="/assets/portal-current.css?v=20261124">'
 def links(items):return '<div class="portal-links">'+''.join(f'<a href="{e(x["href"])}">{e(x["title"])}</a>' for x in items)+'</div>'
 def sources(items,checked_on=DATE):return '<section class="portal-sources"><h2>公式情報・確認先</h2><p>確認日：'+checked_on+'。開館・募集・制度の変更はリンク先でご確認ください。</p><ul>'+''.join(f'<li><a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["label"])}</a>'+ (f' <small>（{e(x["checked_on"])}確認）</small>' if x.get('checked_on') else '')+'</li>' for x in items)+'</ul></section>'
@@ -33,33 +33,26 @@ def notice_item(notice, detail=False, show_guide=True):
  href=notice.get('href')
  guide=f' <a href="{e(href)}{("#current-information" if "#" not in href and href in CURRENT["guide_notes"] else "")}" aria-label="{title}の関連ガイド">関連ガイド</a>' if detail and href and show_guide else ''
  summary=f'<p>{e(notice["summary"])}</p>' if detail else ''
- return f'<li><h3>{title}</h3><p>{schedule}</p>{summary}<p><a href="{url}">{official}</a>{guide}</p></li>'
+ until=f' data-until="{e(notice["until"])}"' if notice.get('until') else ''
+ return f'<li{until}><h3>{title}</h3><p>{schedule}</p>{summary}<p><a href="{url}">{official}</a>{guide}</p></li>'
 
+NOTICE_JS='<script src="/assets/notice-dates.js?v=20261212" defer></script>'
+EMPTY='<p data-empty hidden>掲載期間中のお知らせはありません。<a href="https://www.city.kikugawa.shizuoka.jp/">菊川市の新着情報を見る</a></p>'
 def current_information(detail=False):
- notices=CURRENT['notices'] if detail else [NOTICES[key] for key in CURRENT['home']]
- items=''.join(notice_item(notice, detail) for notice in notices)
- more='' if detail else links([{'href':'/updates/#current-information','title':'更新内容と確認先をまとめて見る'}])
- return f'<section id="current-information" class="portal-panel current-information"><p class="portal-kicker"><time datetime="{CURRENT["date"]}">{CURRENT["date"]}</time> 公式情報確認</p><h2>菊川の最新情報</h2><ul>{items}</ul>{more}</section>'
+ notices=sorted(CURRENT['notices'],key=lambda item:item.get('until','9999')) if detail else [NOTICES[key] for key in CURRENT['home']]
+ items=''.join(notice_item(n,detail) for n in notices if not n.get('archived'))
+ past=''.join(notice_item(n,detail) for n in notices if n.get('archived'))
+ archive=('<details class="notice-archive"'+('' if past else ' hidden')+'><summary>掲載期間が終了したお知らせ</summary><ul>'+past+'</ul></details>') if detail else ''
+ more='' if detail else links([{'href':'/updates/#current-information','title':'終了したお知らせと更新記録を見る'}])
+ return f'<section id="current-information" class="portal-panel current-information" data-notices><p class="portal-kicker"><time datetime="{CURRENT["date"]}">{CURRENT["date"]}</time> 掲載中の案内を確認</p><h2>菊川のお知らせ</h2>{EMPTY}<ul>{items}</ul>{archive}{more}</section>'
 
 def current_guide_note(config):
  items=''.join(notice_item(NOTICES[key], True, show_guide=False) for key in config['notices'])
  related=links(config['links']) if config.get('links') else ''
- return f'<aside id="current-information" class="portal-panel current-information"><h2>{e(config["title"])}</h2><p class="mini">公式情報確認：<time datetime="{CURRENT["date"]}">{CURRENT["date"]}</time></p><ul>{items}</ul>{related}</aside>'
+ return f'<aside id="current-information" class="portal-panel current-information" data-notices><h2>{e(config["title"])}</h2><p class="mini">公式情報確認日　<time datetime="{CURRENT["date"]}">{CURRENT["date"]}</time></p>{EMPTY}<ul>{items}</ul>{related}</aside>'
 
 def home_hero(question_count):
- return f'''<section class="portal-hero kikugawa-home-hero">
- <div class="home-hero-copy">
-  <p class="eyebrow">静岡県菊川市</p>
-  <h1>菊川で暮らす。<wbr>訪ねる。<br>家族を支える。</h1>
-  <p class="lead">手続き、子育て、親の介護、実家のこと。知りたいことを、答えと次の行動につなげる暮らしのガイドです。</p>
-  <div class="portal-stats"><span>155の暮らしのガイド</span><span>{question_count}の質問と回答</span></div>
-  <nav class="home-hero-links" aria-label="菊川の案内"><a href="#current-information">菊川の最新情報</a><a href="/for/visit/">菊川の散策ガイド</a></nav>
- </div>
- <figure>
-  <img src="/assets/kikugawa-tea-fields-1280.webp" srcset="/assets/kikugawa-tea-fields-480.webp 480w, /assets/kikugawa-tea-fields-1280.webp 1280w" sizes="(max-width: 840px) 90vw, (max-width: 1160px) 44vw, 490px" width="1280" height="720" alt="菊川の丘に広がる茶畑。緑の茶の畝が斜面に沿って並ぶ" fetchpriority="high">
-  <figcaption>菊川の茶畑。写真は<a href="https://opendata.pref.shizuoka.jp/dataset/8297.html">菊川市「菊川市の風景」</a>を縮小・WebP化（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）。<a href="https://kikugawaalb.atawi.link/features/tea-fields-shinkansen/">菊川の茶畑の写真特集へ</a></figcaption>
- </figure>
-</section>'''
+ return (ROOT/'parts/home-finder.html').read_text(encoding='utf-8').strip().replace('{{count}}',str(question_count))
 
 def card(url,title,desc,icon='🧭',meta=''):
  return f'<a class="portal-card" href="{e(url)}"><span class="icon" aria-hidden="true">{e(icon)}</span><h3>{e(title)}</h3><p>{e(desc)}</p>'+ (f'<p class="meta">{e(meta)}</p>' if meta else '')+'<span class="more">詳しく見る →</span></a>'
@@ -80,7 +73,7 @@ def write(href,title,lead,body,category='暮らしのガイド',synonyms=None,pa
  preview_meta=share_meta(href,title,lead,preview['src'],preview['alt'],article=True) if preview else ''
  document=f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)} | 菊川ライフハック</title><meta name="description" content="{e(lead)}"><link rel="canonical" href="{SITE}{href}"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<!-- PART:head-css:START -->{headcss}<!-- PART:head-css:END -->{CSS}{CURRENT_CSS if 'id="current-information"' in body else ''}{JS}{preview_meta}</head><body>
+<!-- PART:head-css:START -->{headcss}<!-- PART:head-css:END -->{CSS}{CURRENT_CSS+NOTICE_JS if 'id="current-information"' in body else ''}{JS}{preview_meta}</head><body>
 <!-- PART:header:START -->{header}<!-- PART:header:END -->
 <!-- PART:disclaimer:START -->{disclaimer}<!-- PART:disclaimer:END -->
 <!-- PORTAL:NAV:START -->{NAV}<!-- PORTAL:NAV:END -->
@@ -103,6 +96,7 @@ for a in DATA['articles']:
  if photo:body+=article_photo(photo)
  for i,s in enumerate(a['sections']):
   body+=f'<section id="{e(s.get("id",f"section-{i}"))}"><h2>{e(s["title"])}</h2>'+''.join(f'<p>{e(p)}</p>' for p in s['paragraphs'])+links(s['links'])+'</section>'
+  if a['href']=='/for/family/' and i==3:body+=(ROOT/'parts/house-consult.html').read_text(encoding='utf-8').strip()
   if i==0 and a.get('table'):
    t=a['table'];body+='<section><h2>目的別に条件を比較する</h2><p class="portal-count">表は横にスクロールできます。</p><div class="portal-table-wrap" tabindex="0" role="region" aria-label="支援制度の比較表"><table class="portal-table"><thead><tr>'+''.join(f'<th scope="col">{e(h)}</th>' for h in t['headers'])+'</tr></thead><tbody>'
    for row in t['rows']:body+='<tr>'+''.join(f'<td>{e(v)}</td>' for v in row[:-1])+f'<td><a href="/life/{e(row[-1])}/">詳細・窓口を見る</a></td></tr>'
@@ -185,24 +179,25 @@ home=re.sub(r'<meta name="description" content="[^"]*">',lambda _:f'<meta name="
 share_block='<!-- PORTAL:SHARE:START -->'+share_meta('/','菊川ライフハック｜菊川市の暮らし・手続き・地域の案内',HOME_SEARCH['description'],HOME_SEARCH['image'],HOME_SEARCH['image_alt'])+'<!-- PORTAL:SHARE:END -->'
 if '<!-- PORTAL:SHARE:START -->' in home:home=re.sub(r'<!-- PORTAL:SHARE:START -->.*?<!-- PORTAL:SHARE:END -->',lambda _:share_block,home,flags=re.S)
 else:home=home.replace('</head>',share_block+'</head>',1)
-home=re.sub(r'<section class="(?:hero|portal-hero(?: kikugawa-home-hero)?)">.*?</section>',lambda _:home_hero(len(questions)),home,count=1,flags=re.S)
-home_css='<link rel="stylesheet" href="/assets/kikugawa-home.css?v=20261124b">'
+home=re.sub(r'<section class="(?:home-finder|hero|portal-hero(?: kikugawa-home-hero)?)"[^>]*>.*?</section>',lambda _:home_hero(len(questions)),home,count=1,flags=re.S)
+home_css='<link rel="stylesheet" href="/assets/kikugawa-home.css?v=20261212">'
+if NOTICE_JS not in home:home=home.replace('</head>',NOTICE_JS+'</head>',1)
 if home_css not in home:home=home.replace('</head>',home_css+CURRENT_CSS+'</head>',1)
 home=home.replace('<main><div class="wrap">','<main class="portal"><div class="wrap">',1)
-purpose='<section><p class="portal-kicker">まずは、あなたの目的から</p><h2>菊川で、何をしたいですか？</h2><div class="portal-grid">'+card('/for/visit/','菊川を訪ねる','お茶、歴史、公園。開館日と見学範囲を確かめて、出かける計画を。','🍵')+card('/for/family/','菊川に親・実家がある','親の暮らし、介護、家の管理。帰省前に確認する順番を整理。','🏡')+card('/for/move/','移住・住み替えを考える','交通、学校、保育、住まい。契約前と引っ越し後を分けて準備。','🌿')+'</div></section>'
-urgent='<section class="portal-urgent"><h2>急いで確認したいとき</h2><div class="portal-grid">'+''.join(f'<a href="{u}">{t}</a>' for u,t in [('/life/emergency/fire-ambulance/','🚑 救急車・消防の連絡'),('/life/health-medical/holiday-night-emergency-care/','🏥 夜間・休日の診療'),('/life/emergency/evacuation-hazard-map/','🗺️ 避難所・ハザードマップ'),('/life/emergency/road-river-info/','🌧️ 道路・河川情報'),('/life/troubles-consult/consumer-fraud/','⚠️ 消費者被害・詐欺'),('/life/troubles-consult/living-costs-trouble/','🤝 生活費の相談')])+'</div><p>命に関わる緊急時は119番。上のリンクは行政・救急の確認先へご案内します。</p></section>'
+purpose='<section><p class="portal-kicker">目的別ガイド</p><h2>菊川で、何をしたいですか？</h2><div class="portal-grid">'+card('/for/visit/','菊川を訪ねる','お茶、歴史、公園。開館日と見学範囲を確かめて、出かける計画を。','🍵')+card('/for/family/','菊川に親・実家がある','親の暮らし、介護、家の管理。帰省前に確認する順番を整理。','🏡')+card('/for/move/','移住・住み替えを考える','交通、学校、保育、住まい。契約前と引っ越し後を分けて準備。','🌿')+'</div></section>'
+urgent='<section id="urgent" class="portal-urgent"><h2>急いで確認したいとき</h2><div class="portal-grid">'+''.join(f'<a href="{u}">{t}</a>' for u,t in [('/life/emergency/fire-ambulance/','🚑 救急車・消防の連絡'),('/life/health-medical/holiday-night-emergency-care/','🏥 夜間・休日の診療'),('/life/emergency/evacuation-hazard-map/','🗺️ 避難所・ハザードマップ'),('/life/emergency/road-river-info/','🌧️ 道路・河川情報'),('/life/troubles-consult/consumer-fraud/','⚠️ 消費者被害・詐欺'),('/life/troubles-consult/living-costs-trouble/','🤝 生活費の相談')])+'</div><p>命に関わる緊急時は119番。上のリンクは行政・救急の確認先へご案内します。</p></section>'
 # Decorative emoji in the urgent links are hidden from assistive technologies.
 urgent=re.sub(r'(<a href="[^"]+">)([^ ]+) ',r'\1<span aria-hidden="true">\2</span> ',urgent)
-fresh='<section><p class="portal-kicker">2026年11月21日確認</p><h2>受付時期・制度の変更を確認する</h2><div class="portal-grid two">'
+fresh='<section><p class="portal-kicker">手続きの前に</p><h2>入園・入所と市役所の窓口</h2><div class="portal-grid two">'
 for url,status,cls,title,desc in [
- ('/life/family-grow/nursery-school/','第2期受付中','','2027年度の保育園・こども園','第2期は2027年1月8日まで。途中入園との違い、書類の準備を確認。'),
+ ('/life/family-grow/nursery-school/','第2期の申込期間','','2027年度の保育園・こども園','4〜6月入園の第2期は2027年1月8日まで。途中入園の時期も確認できます。'),
  ('/life/education/after-school-club/','一斉受付終了','ended','2027年度の放課後児童クラブ','期間後はこども政策課へ。12月14日以降の提出は2027年5月の入所調整。'),
  ('/life/start-living/city-hall-branches/','窓口運用変更','info','水曜・日曜の窓口を利用する前に','水曜延長は18:30まで。日曜は予約済みマイナンバーカード交付のみ。')]:
  fresh+=f'<a class="portal-card" href="{url}"><span class="portal-date {cls}">{status}</span><h3 style="margin-top:14px">{title}</h3><p>{desc}</p><span class="more">詳しく確認 →</span></a>'
-fresh+='</div>'+links([{'href':'/updates/','title':'検診・税・住宅など、今回の更新をすべて見る'},{'href':'/support/','title':'支援・補助制度の対象と金額を比較する'}])+'</section>'
+fresh+='</div>'+links([{'href':'/updates/','title':'検診・税・住宅などの更新記録を見る'},{'href':'/support/','title':'支援・補助制度の対象と金額を比較する'}])+'</section>'
 tools='<section><p class="portal-kicker">探す・整理する</p><h2>暮らしの疑問を、次の行動へ</h2><div class="portal-grid">'+card('/questions/','質問から答えを探す','「土日でもできる？」「何を持っていく？」分野とキーワードで回答を検索。','💬')+card('/checklists/','手続きをチェックする','転入、出産、結婚、転職、帰省。チェックを保存して、印刷もできます。','✅')+card('/places/','菊川の行き先を探す','史跡・寺社・公園・農園の特徴と、見学前に確かめたいこと。','🗺️')+'</div></section>'
 memories='<section class="portal-panel" id="kikugawa-memories"><p class="portal-kicker">まちの記憶と、いまの暮らし</p><h2>昔の菊川を見て、いまの菊川を歩く。</h2><p>菊川駅や堀之内、旧小笠町の風景を写真でたどる「菊川懐かし写真館」。見慣れた場所の昔の姿を知ったら、現在の散策情報と合わせて、まちを訪ねてみませんか。</p>'+links([{'href':'https://kikugawaalb.atawi.link/','title':'菊川懐かし写真館を見る'},{'href':'https://kikugawaalb.atawi.link/aerial-areas/','title':'昔の空中写真を地区別に探す'},{'href':'/for/visit/','title':'いまの菊川の散策ガイドへ'}])+'</section>'
-block='<!-- PORTAL:HOME:START -->'+purpose+urgent+'<section id="weekend-events" class="portal-panel current-information" data-weekend-events="kikugawa" aria-labelledby="weekend-events-title"><h2 id="weekend-events-title">今週末のイベント</h2><p data-weekend-status role="status">公式情報を確認しています。</p><noscript><p>最新の開催情報は下の一覧で確認できます。</p></noscript><ul data-weekend-list></ul><p><a href="https://enshu-lifehack.com/weekend-events/#kikugawa">菊川の今週末のイベント一覧</a></p></section><script defer src="https://enshu-lifehack.com/weekend-events.js"></script>'+current_information()+links([{'href':'/for/station/','title':'菊川駅の送迎・乗り場を調べる'},{'href':'/for/year-end/','title':'菊川市の年末年始の暮らしを確認する'}])+fresh+tools+memories+'<!-- PORTAL:HOME:END -->'
+block='<!-- PORTAL:HOME:START -->'+urgent+purpose+'<section id="weekend-events" class="portal-panel current-information" data-weekend-events="kikugawa" aria-labelledby="weekend-events-title"><h2 id="weekend-events-title">今週末のイベント</h2><p data-weekend-status role="status">開催情報は下の一覧でも確認できます。</p><ul data-weekend-list></ul><p><a href="https://enshu-lifehack.com/weekend-events/#kikugawa">菊川の今週末のイベント一覧</a></p></section><script defer src="https://enshu-lifehack.com/weekend-events.js"></script>'+current_information()+links([{'href':'/for/station/','title':'菊川駅の送迎・乗り場を調べる'},{'href':'/for/year-end/','title':'菊川市の年末年始の暮らしを確認する'}])+fresh+tools+memories+'<!-- PORTAL:HOME:END -->'
 if '<!-- PORTAL:HOME:START -->' in home:home=re.sub(r'<!-- PORTAL:HOME:START -->.*?<!-- PORTAL:HOME:END -->',lambda m:block,home,flags=re.S)
 else:home=home.replace('<section id="category-links">',block+'<section id="category-links">',1)
 home=re.sub(r'<section class="updates">.*?</section>','<section class="portal-panel"><h2>情報の確認状況</h2><p>市公式の参照先と、期限・窓口・制度の変更を照合しました。ページごとの確認範囲と、公式ページ間で案内が異なる事項は更新記録にまとめています。</p>'+links([{'href':'/updates/','title':'更新・確認記録を見る'},{'href':'https://www.city.kikugawa.shizuoka.jp/','title':'菊川市公式サイトへ'}])+'</section>',home,count=1,flags=re.S)
@@ -220,6 +215,7 @@ for path in targets:
  guide_path='/'+path.parent.relative_to(ROOT).as_posix()+'/'
  guide_note=CURRENT['guide_notes'].get(guide_path)
  if guide_note:
+  if NOTICE_JS not in text:text=text.replace('</head>',NOTICE_JS+'</head>',1)
   if CURRENT_CSS not in text:text=text.replace('</head>',CURRENT_CSS+'</head>',1)
   note='<!-- PORTAL:CURRENT:START -->'+current_guide_note(guide_note)+'<!-- PORTAL:CURRENT:END -->'
   if '<!-- PORTAL:CURRENT:START -->' in text:
@@ -238,3 +234,6 @@ for path in targets:
 (ROOT/'data/portal_pages.json').write_text(json.dumps(pages,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
 (ROOT/'data/portal_stats.json').write_text(json.dumps({'date':DATE,'life_pages':len(TOPICS),'questions':len(questions),'places':len(DATA['places']),'checklists':len(DATA['checklists']),'updated_life_pages':len(updated),'portal_pages':len(pages)},ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
 print(f'Portal build: {len(pages)} pages, {len(questions)} questions, {len(DATA["places"])} places; existing content preserved')
+
+from refresh_guides import refresh
+refresh()

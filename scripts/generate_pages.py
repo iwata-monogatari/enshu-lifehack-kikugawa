@@ -189,6 +189,8 @@ def sources_html(sources, city_name):
     links = []
     for s in sources:
         authority = '国税庁公式' if s['url'].startswith('https://www.nta.go.jp/') else ('法務省公式' if s['url'].startswith('https://www.moj.go.jp/') else city_name + '公式')
+        if s['url'].startswith('https://www.pref.shizuoka.jp/'): authority = '静岡県公式'
+        if s['url'].startswith('https://www.ogasaishikai.com/'): authority = '小笠医師会'
         links.append(
             f'<a class="official-link" href="{esc(s["url"])}" target="_blank" rel="noopener">'
             f'{esc(s["label"])} <span>{esc(authority)}</span></a>'
@@ -208,10 +210,21 @@ def related_links_html(item, category_items):
     return "".join(links)
 
 
-def cv_block_html(city):
+HOUSE_GUIDES = [
+    "/life/housing/sell-house/",
+    "/life/housing/vacant-house/",
+    "/life/housing/clean-parents-house/",
+    "/life/troubles-consult/vacant-house-consultation/",
+    "/life/end-of-life/inherited-house/",
+    "/life/end-of-life/inherited-vacant-house/",
+    "/life/end-of-life/house-became-vacant/"
+]
+def cv_block_html(city, href):
     cv = city.get("cv", {})
     if not cv.get("kaigo_lead") and not cv.get("fudosan_link"):
         return ""
+    if cv.get("fudosan_link") and href in HOUSE_GUIDES:
+        return (ROOT/'parts/house-consult.html').read_text(encoding="utf-8").strip()
     cards = []
     if cv.get("kaigo_lead") or cv.get("fudosan_link"):
         cards.append(
@@ -297,7 +310,7 @@ def render_page(item, city, category_items, content_map):
 {rich_html}
 <h2 class="sec">公式窓口・確認先</h2><div class="official">{facts_html(item.get('facts'))}{sources_html(item.get('sources_kikugawa'), city_name)}</div>
 <h2 class="sec">あわせて確認したい{esc(category)}のリンク</h2><div class="official">{related_links_html(item, category_items)}</div>
-{cv_block_html(city)}
+{cv_block_html(city, item['href'])}
 <section class="feedback-box" id="feedback"><h2 class="sec" style="margin-top:0">これで解決しそうですか？</h2><p class="mini" style="margin:0 0 10px">いただいた反応は、ページ改善のためだけに使います。お名前や連絡先は取得しません。</p><div class="fb-actions"><button type="button" class="fb-btn" data-feedback="solved">解決しそう</button><button type="button" class="fb-btn" data-feedback="still_worried">まだ不安</button><button type="button" class="fb-btn" data-feedback="could_not_find">探している情報がなかった</button></div><p class="fb-thanks">ありがとうございました。いただいた声は今後のページ改善に役立てます。</p></section>
 <p class="verified">{verified_label}：{esc(verified_date)} ／ 本ページは公式情報を整理したものです。今回の更新範囲はページ上部に記載しています。最新・正確な情報は必ず{esc(city_name)}公式ページで確認してください。</p>
 </div></main><!-- PART:footer:START --><!-- PART:footer:END -->

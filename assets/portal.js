@@ -1,6 +1,8 @@
 (() => {
   'use strict';
-  const normalize = value => value.normalize('NFKC').toLocaleLowerCase('ja').replace(/\s+/g, ' ').trim();
+  const normalize = value => value.normalize('NFKC').toLocaleLowerCase('ja')
+    .replace(/ゴミ/g,'ごみ').replace(/空家/g,'空き家').replace(/子供/g,'子ども')
+    .replace(/引越し?/g,'引っ越し').replace(/罹災/g,'り災').replace(/\s+/g, ' ').trim();
   document.querySelectorAll('[data-filter]').forEach(root => {
     const input = root.querySelector('[data-search-input]');
     const select = root.querySelector('[data-category-input]');
@@ -13,7 +15,7 @@
     const index = items.map(item => ({item, text: normalize(item.textContent), category: item.dataset.category}));
     function render(reset = false) {
       if (reset) currentPage = 0;
-      const terms = normalize(input.value).split(' ').filter(Boolean);
+      const terms = normalize(input.value).replace(/^菊川市(?:の)?(?=.)/,'').split(' ').filter(Boolean);
       const selected = select ? select.value : '';
       const matches = index.filter(x => (!selected || x.category === selected) && terms.every(t => x.text.includes(t)));
       const pages = size ? Math.max(1, Math.ceil(matches.length / size)) : 1;
@@ -38,7 +40,21 @@
     const params = new URLSearchParams(location.search);
     if (params.has('q')) input.value = params.get('q');
     if (select && Array.from(select.options).some(x => x.value === params.get('category'))) select.value = params.get('category');
+    function revealLinkedQuestion() {
+      if (!size || !/^#q-[a-z0-9-]+$/i.test(location.hash)) return;
+      const item = document.getElementById(location.hash.slice(1));
+      const at = items.indexOf(item);
+      if (at < 0) return;
+      input.value = '';
+      if (select) select.value = '';
+      currentPage = Math.floor(at / size);
+      render();
+      item.open = true;
+      item.scrollIntoView({block:'start'});
+    }
     render();
+    revealLinkedQuestion();
+    window.addEventListener('hashchange', revealLinkedQuestion);
   });
   document.querySelectorAll('[data-checklist]').forEach(root => {
     const checks = Array.from(root.querySelectorAll('input[type=checkbox]'));

@@ -21,5 +21,17 @@
   { "query": "図書館", "expectedHrefIncludesAny": ["/life/play-out/visit-library/"] },
   { "query": "粗大ごみ", "expectedHrefIncludesAny": ["/life/start-living/bulky-garbage-dropoff/", "/life/moving-out/bulk-garbage-cleaning/"] },
   { "query": "マイナンバー", "expectedHrefIncludesAny": ["/life/start-living/mynumber/", "/life/work-life/my-number-card/"] },
-  { "query": "認知症", "expectedHrefIncludesAny": ["/life/parents-care/dementia-consultation/"] }
+  { "query": "認知症", "expectedHrefIncludesAny": ["/life/parents-care/dementia-consultation/"] },
+  {"query":"ゴミ","expectedHrefIncludesAny":["/kurashi-calendar/"]},
+  {"query":"菊川市 ごみ収集カレンダー","expectedHrefIncludesAny":["/kurashi-calendar/"]},
+  {"query":"菊川市 ゴミの日","expectedHrefIncludesAny":["/kurashi-calendar/"]},
+  {"query":"自治会別","expectedHrefIncludesAny":["/kurashi-calendar/"]},
+  {"query":"休日当番医","expectedHrefIncludesAny":["/kurashi-calendar/"]},
+  {"query":"＃８０００","expectedHrefIncludesAny":["/life/emergency/emergency-medical/"]},
+  {"query":"#7119","expectedHrefIncludesAny":["/life/emergency/emergency-medical/"]},
+  {"query":"実家 売却","expectedHrefIncludesAny":["/life/housing/sell-house/"]},
+  {"query":"空家 売却","expectedHrefIncludesAny":["/life/housing/sell-house/"]},
+  {"query":"実家じまい","expectedHrefIncludesAny":["/for/family/"]},
+  {"query":"年末年始 ごみ","expectedHrefIncludesAny":["/kurashi-calendar/"]},
+  {"query":"粗大ゴミ","expectedHrefIncludesAny":["/life/start-living/bulky-garbage-dropoff/"]}
 ]
