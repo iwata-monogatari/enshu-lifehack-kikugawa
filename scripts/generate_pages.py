@@ -343,6 +343,8 @@ def main():
 
     n_staged = n_published = n_rich = 0
     for item in items:
+        if item.get("render_mode") == "manual":
+            continue
         html, verified = render_page(item, city, by_category[item["category"]], content_map)
         if item["href"] in content_map:
             n_rich += 1

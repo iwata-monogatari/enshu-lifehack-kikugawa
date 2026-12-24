@@ -17,6 +17,7 @@ def main():
     portal = json.loads(portal_path.read_text(encoding='utf-8')) if portal_path.exists() else []
     editorial = json.loads((ROOT / 'data/portal_content.json').read_text(encoding='utf-8'))
     recent = {item['href']: item['review_date'] for item in editorial['articles'] if item.get('review_date')}
+    recent.update({item['href']: item['sitemap_lastmod'] for item in published if item.get('sitemap_lastmod')})
     if editorial.get('home_search'):
         recent['/'] = editorial['home_search']['date']
     calendar = ROOT / 'kurashi-calendar/index.html'
