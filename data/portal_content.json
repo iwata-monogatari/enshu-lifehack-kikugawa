@@ -963,10 +963,18 @@
           "id": "library",
           "title": "図書館は返却期限と開館日を合わせて確認",
           "paragraphs": [
-            "菊川文庫・小笠図書館は12月29日から1月3日まで休館です。両館とも通常は月曜休館のため、この期間の前後に行く場合も、各館のカレンダーと貸出時に示された返却期限を確かめてください。",
+            "菊川文庫・小笠図書館は月曜休館を含めて12月29日（火）から1月4日（月）まで休館です。1月5日（火）10時から開館し、両館で新春企画が始まります。",
             "休館中に返却したい場合は、資料の種類によって返却ポストを利用できるかが変わるため、図書館の公式案内で確認してください。"
           ],
           "links": [
+            {
+              "href": "/life/play-out/year-end-events-2027/#books",
+              "title": "菊川文庫と小笠図書館の新春企画を見る"
+            },
+            {
+              "href": "https://www.city.kikugawa.shizuoka.jp/shisei/kouhou/kouhoukikugawa/backnumber/2015/documents/2026-1217.pdf",
+              "title": "両館の年末年始の休館日（広報菊川PDF）"
+            },
             {
               "href": "https://tosyo.city.kikugawa.shizuoka.jp/use/notice.html",
               "title": "開館日・資料の返却方法（図書館公式）"
@@ -1041,7 +1049,19 @@
           "url": "https://kiku-syakyou.or.jp/kks_cms/wp-content/uploads/kikugawajidou8.12.pdf",
           "label": "菊川児童館だより令和8年12月号"
         }
-      ]
+      ],
+      "featured_links": [
+        {
+          "href": "/life/play-out/year-end-events-2027/",
+          "title": "大みそか・元日・年明けのイベントを見る"
+        }
+      ],
+      "latest_sections": {
+        "date": "2026-12-29",
+        "sections": [
+          4
+        ]
+      }
     }
   ],
   "checklists": [
@@ -1619,6 +1639,8 @@
   "current_information": {
     "date": "2026-12-12",
     "home": [
+      "year-end-events-2027",
+      "hatsumode-hatsuuri-2027",
       "onpaku",
       "startup",
       "christmas-ogasa",
@@ -1629,6 +1651,15 @@
       "station-pickup"
     ],
     "notices": [
+      {
+        "id": "year-end-events-2027",
+        "title": "菊川の年末年始イベント 2026–2027",
+        "schedule": "12/31は應聲教院の除夜の鐘、1/5から図書館の新春企画",
+        "summary": "初日の出、開運お守り、新春福BOOK、親子の読み聞かせや工作の会場と参加方法を紹介します。",
+        "url": "/life/play-out/year-end-events-2027/",
+        "official": "日付別のイベントと受付時間を見る",
+        "until": "2027-01-12T00:00:00+09:00"
+      },
       {
         "id": "station-pickup",
         "title": "菊川駅南口の一般車乗降場",
@@ -1642,12 +1673,12 @@
       {
         "id": "library-year-end",
         "title": "菊川文庫・小笠図書館の年末年始",
-        "schedule": "2026年12月29日〜2027年1月3日休館",
-        "summary": "両館の年末年始の休館期間です。通常の月曜休館もあるため、貸出・返却の予定は各館のカレンダーとあわせて確認してください。",
-        "url": "https://tosyo.city.kikugawa.shizuoka.jp/use/notice.html",
-        "official": "開館日・休館日（図書館公式）",
+        "schedule": "2026年12月29日〜2027年1月4日休館",
+        "summary": "月曜休館を含め、1月5日（火）10時から開館します。",
+        "url": "https://www.city.kikugawa.shizuoka.jp/shisei/kouhou/kouhoukikugawa/backnumber/2015/documents/2026-1217.pdf",
+        "official": "新春企画と休館日（広報菊川PDF）",
         "href": "/life/play-out/visit-library/",
-        "until": "2027-01-04T00:00:00+09:00"
+        "until": "2027-01-05T10:00:00+09:00"
       },
       {
         "id": "hatsumode-hatsuuri-2027",
@@ -1787,6 +1818,10 @@
         ],
         "links": [
           {
+            "href": "/life/play-out/year-end-events-2027/#books",
+            "title": "1月5日からの新春企画を見る"
+          },
+          {
             "href": "https://kikugawaalb.atawi.link/features/library-and-city-hall/",
             "title": "菊川文庫の建物を写真で見る"
           },
@@ -1794,15 +1829,25 @@
             "href": "/for/year-end/",
             "title": "年末年始の暮らしの確認先をまとめて見る"
           }
+        ],
+        "date": "2026-12-29"
+      },
+      "/life/play-out/": {
+        "title": "年末年始のお出かけ",
+        "date": "2026-12-29",
+        "notices": [
+          "year-end-events-2027",
+          "hatsumode-hatsuuri-2027"
         ]
       }
-    }
+    },
+    "updated": "2026-12-29"
   },
   "home_search": {
-    "description": "菊川市のごみ収集日を自治会名から検索。夜間・休日診療、住民票、子育て、親の介護、実家・空き家の相談先まで、155のガイドと837の質問から手続きと公式窓口を探せます。",
+    "description": "菊川市のごみ収集日を自治会名から検索。夜間・休日診療、住民票、子育て、親の介護、実家・空き家の相談先まで、157のガイドと837の質問から手続きと公式窓口を探せます。",
     "image": "/assets/kikugawa-tea-fields-1280.webp",
     "image_alt": "菊川の丘に広がる茶畑",
-    "date": "2026-12-12"
+    "date": "2026-12-29"
   },
   "photo_guides": {
     "/life/education/study-facilities/": {

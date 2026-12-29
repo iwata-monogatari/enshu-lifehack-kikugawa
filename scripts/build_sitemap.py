@@ -26,7 +26,11 @@ def main():
         match = re.search(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"', calendar.read_text(encoding='utf-8'))
         if match:
             recent['/kurashi-calendar/'] = match.group(1)
-    recent['/updates/'] = editorial['current_information']['date']
+    current = editorial['current_information']
+    recent['/updates/'] = current.get('updated', current['date'])
+    for article in editorial['articles']:
+        if article.get('latest_sections') and article['href'] in recent:
+            recent[article['href']] = max(recent.get(article['href'], ''), article['latest_sections']['date'])
     urls = ['/', '/terms/'] + sorted({t['href'] for t in published} | {t['href'] for t in portal} | ({'/kurashi-calendar/'} if calendar.is_file() else set()))
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

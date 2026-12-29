@@ -31,7 +31,7 @@ def notice_item(notice, detail=False, show_guide=True):
  url=e(notice['url'])
  official=e(notice['official'])
  href=notice.get('href')
- guide=f' <a href="{e(href)}{("#current-information" if "#" not in href and href in CURRENT["guide_notes"] else "")}" aria-label="{title}の関連ガイド">関連ガイド</a>' if detail and href and show_guide else ''
+ guide=f' <a href="{e(href)}{("#current-information" if "#" not in href and href in CURRENT["guide_notes"] else "")}" aria-label="{title}の関連ガイド">関連ガイド</a>' if detail and href and href != notice['url'] and show_guide else ''
  summary=f'<p>{e(notice["summary"])}</p>' if detail else ''
  until=f' data-until="{e(notice["until"])}"' if notice.get('until') else ''
  return f'<li{until}><h3>{title}</h3><p>{schedule}</p>{summary}<p><a href="{url}">{official}</a>{guide}</p></li>'
@@ -39,20 +39,22 @@ def notice_item(notice, detail=False, show_guide=True):
 NOTICE_JS='<script src="/assets/notice-dates.js?v=20261212" defer></script>'
 EMPTY='<p data-empty hidden>掲載期間中のお知らせはありません。<a href="https://www.city.kikugawa.shizuoka.jp/">菊川市の新着情報を見る</a></p>'
 def current_information(detail=False):
+ updated=CURRENT.get('updated',CURRENT['date'])
  notices=sorted(CURRENT['notices'],key=lambda item:item.get('until','9999')) if detail else [NOTICES[key] for key in CURRENT['home']]
  items=''.join(notice_item(n,detail) for n in notices if not n.get('archived'))
  past=''.join(notice_item(n,detail) for n in notices if n.get('archived'))
  archive=('<details class="notice-archive"'+('' if past else ' hidden')+'><summary>掲載期間が終了したお知らせ</summary><ul>'+past+'</ul></details>') if detail else ''
  more='' if detail else links([{'href':'/updates/#current-information','title':'終了したお知らせと更新記録を見る'}])
- return f'<section id="current-information" class="portal-panel current-information" data-notices><p class="portal-kicker"><time datetime="{CURRENT["date"]}">{CURRENT["date"]}</time> 掲載中の案内を確認</p><h2>菊川のお知らせ</h2>{EMPTY}<ul>{items}</ul>{archive}{more}</section>'
+ return f'<section id="current-information" class="portal-panel current-information" data-notices><p class="portal-kicker"><time datetime="{updated}">{updated}</time> お知らせ更新</p><h2>菊川のお知らせ</h2>{EMPTY}<ul>{items}</ul>{archive}{more}</section>'
 
 def current_guide_note(config):
+ checked=config.get('date',CURRENT['date'])
  items=''.join(notice_item(NOTICES[key], True, show_guide=False) for key in config['notices'])
  related=links(config['links']) if config.get('links') else ''
- return f'<aside id="current-information" class="portal-panel current-information" data-notices><h2>{e(config["title"])}</h2><p class="mini">公式情報確認日　<time datetime="{CURRENT["date"]}">{CURRENT["date"]}</time></p>{EMPTY}<ul>{items}</ul>{related}</aside>'
+ return f'<aside id="current-information" class="portal-panel current-information" data-notices><h2>{e(config["title"])}</h2><p class="mini">公式情報確認日　<time datetime="{checked}">{checked}</time></p>{EMPTY}<ul>{items}</ul>{related}</aside>'
 
 def home_hero(question_count):
- return (ROOT/'parts/home-finder.html').read_text(encoding='utf-8').strip().replace('{{count}}',str(question_count))
+ return (ROOT/'parts/home-finder.html').read_text(encoding='utf-8').strip().replace('{{count}}',str(question_count)).replace('{{topics}}',str(len(TOPICS)))
 
 def card(url,title,desc,icon='🧭',meta=''):
  return f'<a class="portal-card" href="{e(url)}"><span class="icon" aria-hidden="true">{e(icon)}</span><h3>{e(title)}</h3><p>{e(desc)}</p>'+ (f'<p class="meta">{e(meta)}</p>' if meta else '')+'<span class="more">詳しく見る →</span></a>'
@@ -93,6 +95,7 @@ for a in DATA['articles']:
  if latest:
   body+=f'<p class="portal-count">追加確認：<time datetime="{e(latest["date"])}">{e(latest["date"])}</time>（{"、".join(e(a['sections'][i]['title']) for i in latest['sections'])}）</p>'
  body+='<ul class="portal-toc">'+''.join(f'<li><a href="#{e(s.get("id",f"section-{i}"))}">{e(s["title"])}</a></li>' for i,s in enumerate(a['sections']))+'</ul>'
+ if a.get('featured_links'):body+=links(a['featured_links'])
  if photo:body+=article_photo(photo)
  for i,s in enumerate(a['sections']):
   body+=f'<section id="{e(s.get("id",f"section-{i}"))}"><h2>{e(s["title"])}</h2>'+''.join(f'<p>{e(p)}</p>' for p in s['paragraphs'])+links(s['links'])+'</section>'
@@ -109,14 +112,14 @@ def filters(categories,placeholder,pagesize=0):
  return f'<section data-filter data-page-size="{pagesize}"><div class="portal-search"><div class="search-word"><label for="filter-word">言葉で探す</label><input id="filter-word" type="search" data-search-input placeholder="{e(placeholder)}"></div><div><label for="filter-category">分野を選ぶ</label><select id="filter-category" data-category-input><option value="">すべての分野</option>'+''.join(f'<option value="{e(c)}">{e(c)}</option>' for c in categories)+'</select></div></div><p class="portal-count" data-result-count aria-live="polite"></p><p class="portal-empty" data-no-results hidden>該当する項目がありません。別の言葉で探すか、分野を「すべて」に戻してください。</p>'
 def pager():return '<div class="portal-pager" data-pager hidden><button class="portal-button" type="button" data-previous>前のページ</button><span data-page-status aria-live="polite"></span><button class="portal-button" type="button" data-next>次のページ</button></div>'
 categories=list(dict.fromkeys(t['category'] for t in TOPICS))
-body='<p class="portal-note">全155項目を分野・言葉から探せます。個別ページには窓口、必要な準備、よくある質問、公式リンクを掲載。更新日は、そのページで確認した範囲を示しています。</p>'+filters(categories,'例：保育園／水道／空き家／介護／税金')+'<div class="portal-grid two">'
+body=f'<p class="portal-note">全{len(TOPICS)}項目を分野・言葉から探せます。個別ページには窓口、必要な準備、よくある質問、公式リンクを掲載。更新日は、そのページで確認した範囲を示しています。</p>'+filters(categories,'例：保育園／水道／空き家／介護／税金')+'<div class="portal-grid two">'
 for t in TOPICS:
  content=CONTENTS.get(t['href'],{});review=t.get('content_review')
  date=('一部情報更新：'+review['date']) if review else ('基礎情報確認：'+(t.get('verified_date') or t.get('ai_checked_date') or '未記録'))
  c=card(t['href'],t['title'],content.get('lead','公式窓口と関連する手続きを確認します。'),t['icon'],date)
  body+=f'<div data-search-item data-category="{e(t["category"])}">'+c+'</div>'
 body+='</div></section>'
-write('/guide/','菊川の暮らしのガイド｜155項目から探す','引っ越し、子育て、学校、介護、空き家、税金、防災。制度名が分からなくても、気になる言葉から手続きと相談先を探せます。',body,synonyms=['手続き一覧','ガイド','全記事'])
+write('/guide/',f'菊川の暮らしのガイド｜{len(TOPICS)}項目から探す','引っ越し、子育て、学校、介護、空き家、税金、防災。制度名が分からなくても、気になる言葉から手続きと相談先を探せます。',body,synonyms=['手続き一覧','ガイド','全記事'])
 
 # All distinct question/answer pairs, with topic and original confirmation scope.
 questions=[];seen=set()
@@ -171,7 +174,7 @@ for t in updated:
  r=t['content_review'];label={s['url']:s['label'] for s in t.get('sources_kikugawa',[])}
  body+=f'<article class="portal-panel"><h3><a href="{e(t["href"])}">{e(t["title"])}</a></h3><p>{e(r["summary"])}</p><ul>'+''.join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(label.get(u,"菊川市公式の確認先"))}</a></li>' for u in r['sources'])+'</ul></article>'
 body+='</section>'
-write('/updates/','菊川の最新情報・更新記録','菊川駅の送迎、図書館・バス・ごみ収集の年末年始、市の募集や催しを確認できます。更新日と公式の確認先を掲載しています。',body,'更新記録',['最新','2026','2027','令和9年度'],page_date=CURRENT['date'])
+write('/updates/','菊川の最新情報・更新記録','菊川駅の送迎、図書館・バス・ごみ収集の年末年始、市の募集や催しを確認できます。更新日と公式の確認先を掲載しています。',body,'更新記録',['最新','2026','2027','令和9年度'],page_date=CURRENT.get('updated',CURRENT['date']))
 
 # Home: preserve the original category accordion and the Nov 19 photo/consultation area.
 homepath=ROOT/'index.html';home=homepath.read_text(encoding='utf-8')

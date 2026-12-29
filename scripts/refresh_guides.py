@@ -27,10 +27,12 @@ CLINIC_NOTE = '<aside class="note"><p><b>緊急時は119番へ。</b> 受診先�
 def refresh():
     categories=json.loads((DATA/'categories.json').read_text(encoding='utf-8'))['categories']
     content={x['href']:x for f in (DATA/'content').glob('*.json') for x in json.loads(f.read_text(encoding='utf-8'))}
+    manual={t['href'] for t in json.loads((DATA/'topics_master.json').read_text(encoding='utf-8')) if t.get('render_mode')=='manual'}
     descriptions=set()
     for cat in categories:
         for item in [cat,*cat['items']]:
             href=urlsplit(item['url']).path
+            if href in manual: continue
             slug=href[6:-1]
             path=ROOT/href[1:]/'index.html'
             text=path.read_text(encoding='utf-8')

@@ -260,7 +260,7 @@
    "id": "play-out",
    "emoji": "🌳",
    "title": "遊ぶ・使う・出かける",
-   "description": "公園・図書館・スポーツ施設（9項目）",
+   "description": "公園・図書館・スポーツ施設（11項目）",
    "url": "https://kikugawa.enshu-lifehack.com/life/play-out/",
    "items": [
     {
@@ -307,6 +307,16 @@
      "id": "visit-library",
      "label": "図書館の開館日と利用カード",
      "url": "https://kikugawa.enshu-lifehack.com/life/play-out/visit-library/"
+    },
+    {
+     "id": "year-end-events-2027",
+     "label": "年末年始のイベント 2026–2027",
+     "url": "https://kikugawa.enshu-lifehack.com/life/play-out/year-end-events-2027/"
+    },
+    {
+     "id": "hatsumode-hatsuuri-2027",
+     "label": "初詣・初売り 2027",
+     "url": "https://kikugawa.enshu-lifehack.com/life/play-out/hatsumode-hatsuuri-2027/"
     }
    ]
   },

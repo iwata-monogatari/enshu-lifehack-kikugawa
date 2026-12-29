@@ -33,5 +33,10 @@
   {"query":"空家 売却","expectedHrefIncludesAny":["/life/housing/sell-house/"]},
   {"query":"実家じまい","expectedHrefIncludesAny":["/for/family/"]},
   {"query":"年末年始 ごみ","expectedHrefIncludesAny":["/kurashi-calendar/"]},
-  {"query":"粗大ゴミ","expectedHrefIncludesAny":["/life/start-living/bulky-garbage-dropoff/"]}
+  {"query":"粗大ゴミ","expectedHrefIncludesAny":["/life/start-living/bulky-garbage-dropoff/"]},
+  {"query":"年末年始 イベント","expectedHrefIncludesAny":["/life/play-out/year-end-events-2027/"]},
+  {"query":"新春福BOOK","expectedHrefIncludesAny":["/life/play-out/year-end-events-2027/"]},
+  {"query":"除夜の鐘","expectedHrefIncludesAny":["/life/play-out/year-end-events-2027/"]},
+  {"query":"初日の出","expectedHrefIncludesAny":["/life/play-out/year-end-events-2027/"]},
+  {"query":"初売り","expectedHrefIncludesAny":["/life/play-out/hatsumode-hatsuuri-2027/"]}
 ]

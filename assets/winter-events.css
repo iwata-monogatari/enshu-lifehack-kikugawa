@@ -1,0 +1,102 @@
+/* 菊川の年末年始。既存ガイドや共通フッターには適用しない。 */
+body:not(.hub) .winter{--pine:#134d40;--red:#9a3829;--rule:#d6ded5;--mincho:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;padding:12px 0 46px;line-height:1.85;color:#1c342d}
+body:not(.hub) .winter .wrap{max-width:992px}
+.winter .trail{font-size:13px;display:flex;gap:10px;margin:0 0 12px}
+.winter .cover{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;background:#fff7e8}
+.winter .cover img{display:block;width:100%;height:auto}
+.winter .cover-copy{position:absolute;left:5%;top:11%;color:var(--pine)}
+.winter .cover-copy .season{font:700 clamp(16px,2.2vw,23px)/1.3 Georgia,serif;letter-spacing:.12em;color:var(--red);margin:0 0 .45em}
+.winter .season span{color:#ac7c36}
+.winter .cover h1{font:800 clamp(27px,4.65vw,46px)/1.36 var(--mincho);letter-spacing:.055em;margin:0}
+.winter .cover-copy .stamp{color:#536559;font-size:clamp(12px,1.45vw,14px);margin:.85em 0 0}
+body .winter .lead{font-size:clamp(16px,1.8vw,18px);line-height:1.9;margin:1.15em 0;color:#263d32}
+body .winter a{color:#115949;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#789989}
+body .winter a:hover{color:#922f22}
+.winter .shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--pine);padding:12px 0;border-radius:12px;scroll-margin-top:1em}
+body .winter .shortcuts a{color:white;text-decoration:none;text-align:center;font-weight:700;padding:5px 4px;line-height:1.6;border-left:1px solid #ffffff44}
+.winter .shortcuts a:first-child{border:0}
+.winter .shortcuts b{display:block;font:700 21px/1.5 Georgia,serif;color:#f6da9c;letter-spacing:.025em}
+.winter .shortcuts a:after{content:"";display:block;width:7px;height:7px;transform:rotate(45deg);border:solid #f3daab;border-width:0 1.65px 1.65px 0;margin:5px auto}
+body .winter .shortcuts a:hover{background:#286453;text-decoration:underline}
+body .winter .shortcuts a:focus-visible{outline:3px solid #efae4a;outline-offset:-2px}
+.winter .date-block{display:grid;grid-template-columns:17% minmax(0,1fr);padding:38px 0;border-bottom:1px solid #c8d2c7;scroll-margin-top:4px}
+.winter h2,.winter h4{margin:0}
+.winter .date-block h2{font-size:14px;line-height:1.5;color:var(--red)}
+.winter h2 time{display:block;font:500 41px/1.12 Georgia,serif;letter-spacing:-.04em;margin:0 0 4px}
+body .winter h3{color:var(--pine);font:800 clamp(21px,2.6vw,26px)/1.5 var(--mincho);margin:0 0 12px}
+body .winter .where{font-size:14px;color:#51675d;margin:-4px 0 13px}
+.winter .where span{display:inline-block;margin-left:.75em}
+.winter strong{color:#902c1b;font-weight:700}
+.winter .times{margin:18px 0 10px;background:#fff;border-radius:10px;padding:4px 20px;border:1px solid var(--rule)}
+.winter .times div,.winter .calendar li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:baseline;padding:13px 0}
+.winter .times div+div,.winter .calendar li+li{border-top:1px solid var(--rule)}
+.winter dt,.winter .calendar time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--pine)}
+.winter dd{margin:0}
+.winter .links{display:flex;flex-wrap:wrap;gap:0 22px}
+.winter .links a,.winter .next,.winter .toplink{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;font-weight:650}
+.winter .map svg{width:17px;height:19px;flex:none}
+.winter .lights{margin-top:20px;background:#e8f0eb;padding:20px 24px;border-radius:10px}
+body .winter .lights h3{font-family:inherit;font-size:18px;line-height:1.55}
+.winter .lights a,.winter .contacts a{font-size:15px}
+.winter .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+.winter article{padding:20px;border-top:3px solid #537964;background:white;border-radius:0 0 10px 10px}
+.winter article .district{color:var(--red);font-size:14px;font-weight:750;letter-spacing:.06em;margin:0 0 4px}
+.winter h4{font-size:18px;line-height:1.6;margin-bottom:.55em;color:#14483b}
+.winter .pair article p:last-of-type:not(.address){margin-bottom:8px}
+.winter .address,.winter .note{color:#45594e;font-size:15px}
+body .winter .subhead{font-size:22px;margin-top:26px}
+.winter .calendar{list-style:none;margin:0;padding:0}
+.winter .calendar li{padding:18px 0}
+.winter .calendar time{line-height:1.7}
+.winter .calendar h4{margin:0 0 3px}
+.winter em{font-size:13px;display:inline-block;white-space:nowrap;color:#912f1d;background:#fce8de;font-style:normal;padding:2px 7px}
+.winter .contacts{background:#edf1e8;padding:18px 20px;margin:10px 0 16px;border-radius:10px}
+.winter .contacts p:last-child{margin-bottom:0}
+.winter .also{margin:32px 0 16px;padding:22px 26px;border-radius:10px;background:var(--pine)}
+.winter .also h2{color:#f7daa3;font-size:20px;margin:0 0 .4em}
+body .winter .also a{display:flex;align-items:center;justify-content:space-between;gap:16px;text-decoration:none;min-height:48px;padding:8px 0;color:#fff}
+.winter .also a+a{border-top:1px solid #ffffff45}
+.winter .also a:after{content:"→";color:#f7daa3}
+body .winter .also a:hover{text-decoration:underline}
+.winter .endnote{font-size:14px;color:#536459}
+@media(max-width:760px){
+ .winter .date-block{grid-template-columns:1fr;gap:14px;padding:25px 0}
+ .winter .date-block h2{display:flex;align-items:center;gap:12px}
+ .winter h2 time{font-size:31px;margin:0}
+ .winter h2 span{font-size:14px}
+ .winter .shortcuts a{font-size:14px}
+ .winter .cover-copy{top:8%}
+ .winter .cover-copy .stamp{margin:.45em 0 0}
+}
+@media(max-width:620px){
+ .winter .cover{min-height:232px;background:linear-gradient(130deg,#fff9ed,#fff0d3)}
+ .winter .cover img{position:absolute;width:135%;max-width:none;bottom:0;right:-4%;z-index:-1;mask-image:linear-gradient(transparent,#000 24%)}
+ .winter .cover:after{content:"";position:absolute;inset:0 0 31% 0;z-index:-1;background:linear-gradient(90deg,#fff8e6 0%,#fff6e0 47%,transparent 60%);mask-image:linear-gradient(#000 77%,transparent)}
+ .winter .cover-copy{top:16px;left:5%}
+ .winter .cover h1{font-size:clamp(24px,6.65vw,32px);letter-spacing:.025em}
+ .winter .cover-copy .stamp{font-size:12px}
+ .winter .shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));padding:0}
+ .winter .shortcuts b{font-size:18px}
+ body .winter .shortcuts a{padding:8px 2px}
+ .winter .shortcuts a:nth-child(odd){border-left:0}
+ .winter .shortcuts a:nth-child(n+3){border-top:1px solid #ffffff45}
+ .winter .pair{grid-template-columns:1fr}
+ .winter .links{gap:0 16px}
+ .winter .times,.winter article,.winter .lights,.winter .contacts,.winter .also{padding:16px}
+ .winter .times{padding-block:2px}
+ .winter .times div,.winter .calendar li{grid-template-columns:minmax(0,1fr);gap:3px}
+ .winter .calendar time br{display:none}
+ .winter .calendar time{word-spacing:4px}
+ .winter .where span{display:block;margin:0}
+ .winter .trail{font-size:12px;gap:6px}
+}
+@media(min-width:441px) and (max-width:620px){
+ .winter .cover{min-height:264px}
+ .winter .cover img{width:127%}
+}
+@media print{
+ .winter .shortcuts,.winter .also,.winter .toplink,.winter .trail{display:none}
+ .winter .date-block{display:block;padding:18px 0}
+ .winter h2,.winter h3{break-after:avoid}
+ .winter article,.winter .times,.winter .calendar li{break-inside:avoid}
+}
